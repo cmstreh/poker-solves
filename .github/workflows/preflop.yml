@@ -1,0 +1,68 @@
+# Solves 100bb cash preflop games with GTOpen's Preflop Lab engine and saves each trained node's
+# per-class strategy and action values (scripts/pf_solve.py). Two jobs: 6-max without limps, and SB vs BB with limps.
+name: Preflop solve
+on:
+  workflow_dispatch:
+    inputs:
+      iterations: { description: "max iterations", default: "3000" }
+      target_gap: { description: "target gap", default: "0.005" }
+      timeout_min: { description: "stop the solve after this many minutes", default: "300" }
+permissions:
+  contents: read
+env:
+  GTOPEN_SHA: 4fa324ce48213d96a2d34cf1a58bd478558fdca2
+jobs:
+  preflop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: sixmax_nolimp
+            flags: --no-limp
+          - name: sb_bb_limp
+            flags: --players SB,BB
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get GTOpen (pinned, full tree; leaf nets are read from cache/ at run time)
+        run: |
+          git init -q gtopen && cd gtopen
+          git remote add origin https://github.com/MatthewPDingle/GTOpen.git
+          git fetch -q --depth 1 origin "$GTOPEN_SHA" && git checkout -q FETCH_HEAD
+          git apply ../patches/*.patch && git diff --stat
+          ls -la cache | head
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            gtopen/target
+          key: gtopen-server-${{ env.GTOPEN_SHA }}-${{ hashFiles('patches/*.patch') }}-${{ runner.os }}
+      - name: Build gto-server (CPU)
+        working-directory: gtopen
+        env: { RUSTFLAGS: "-A dangerous_implicit_autorefs" }
+        run: rustup update stable && rustup default stable && cargo build --release -p server
+      - name: Start server
+        working-directory: gtopen
+        run: |
+          SOLVER_THREADS=$(nproc) GTOPEN_HOST=127.0.0.1 PORT=3737 nohup ./target/release/gto-server > ../server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3737/api/preflop/capabilities > /dev/null && break; sleep 2; done
+          nproc; free -m
+      - name: Solve and crawl
+        run: |
+          start=$(date +%s)
+          python3 scripts/pf_solve.py ${{ matrix.name }} ${{ matrix.flags }} --iterations ${{ github.event.inputs.iterations }} \
+            --target-gap ${{ github.event.inputs.target_gap }} --timeout-min ${{ github.event.inputs.timeout_min }} \
+            --server http://127.0.0.1:3737 --out out
+          echo "wall_secs=$(( $(date +%s) - start ))" | tee out/${{ matrix.name }}.wall.txt
+      - name: Server log (tail)
+        if: always()
+        run: tail -40 server.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preflop-${{ matrix.name }}
+          path: out
+          retention-days: 30
+          if-no-files-found: ignore
