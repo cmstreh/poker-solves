@@ -8,11 +8,12 @@ on:
       spot:    { description: "spot file in spots/", default: "btn_bb_srp" }
       ranges:  { description: "ranges file in ranges/", default: "btn_bb_srp" }
       flops:   { description: "flop count from GTOpen's canonical subset (184, 95, 0 = all 1755), or a list file in flops/", default: "184" }
+      todo:    { description: "optional: space-separated boards to solve (overrides flops)", default: "" }
       skip:    { description: "optional list file of boards already solved (one per line)", default: "" }
       shards:  { description: "parallel jobs (1-20)", default: "20" }
       target:  { description: "target exploitability, % of pot", default: "0.3" }
       why:     { description: "also store WHY splits (slower)", default: "yes" }
-      why_budget: { description: "max WHY seconds per flop (0 = no limit)", default: "900" }
+      why_budget: { description: "max WHY seconds per flop (0 = no limit)", default: "1200" }
       limit:   { description: "solve at most this many flops per shard (0 = all)", default: "0" }
 permissions:
   contents: read
@@ -49,6 +50,7 @@ jobs:
           f="${{ github.event.inputs.flops }}"
           if [ -f "flops/$f" ]; then cut -d" " -f1 "flops/$f" > dist/todo.txt
           else python3 scripts/flops.py "$f" | cut -d" " -f1 > dist/todo.txt; fi
+          if [ -n "${{ github.event.inputs.todo }}" ]; then echo "${{ github.event.inputs.todo }}" | tr ' ' '\n' | grep -v '^$' > dist/todo.txt; fi
           if [ -n "${{ github.event.inputs.skip }}" ]; then grep -vxF -f "${{ github.event.inputs.skip }}" dist/todo.txt > t && mv t dist/todo.txt; fi
           wc -l dist/todo.txt
       - uses: actions/upload-artifact@v4
@@ -80,8 +82,8 @@ jobs:
           mkdir -p srv && (cd srv && SOLVER_THREADS=$(nproc) GTOPEN_HOST=127.0.0.1 PORT=3737 nohup ../dist/gto-server > ../server.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3737/api/status > /dev/null && break; sleep 1; done
           WHY=""; [ "${{ github.event.inputs.why }}" = "yes" ] && WHY="--why --why-who --why-budget ${{ github.event.inputs.why_budget }}"
-          # stop starting new flops after ~5h so the job can upload before the 6h limit
-          timeout 18600 python3 scripts/solve_flop.py --spot spots/${{ github.event.inputs.spot }}.json \
+          # don't start a flop that can't finish in ~5.4h; hard stop at 5.6h so the job can upload before its limit
+          timeout 20200 python3 scripts/solve_flop.py --deadline 19400 --spot spots/${{ github.event.inputs.spot }}.json \
             --ranges ranges/${{ github.event.inputs.ranges }}.json --out out --target ${{ github.event.inputs.target }} \
             $WHY $(cat mine.txt) || echo "stopped: $?"
       - name: Server log (tail)

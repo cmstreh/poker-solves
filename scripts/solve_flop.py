@@ -28,6 +28,8 @@ ap.add_argument("--max-iter", type=int, default=2000)
 ap.add_argument("--why", action="store_true", help="also store the WHY split per bet/raise")
 ap.add_argument("--why-who", action="store_true", help="with --why: keep the per-part opponent-group breakdown")
 ap.add_argument("--why-budget", type=float, default=0, help="stop WHY work on a flop after this many seconds (0 = none)")
+ap.add_argument("--deadline", type=float, default=0, help="don't start a flop that likely won't finish within this many seconds of start (0 = none)")
+ap.add_argument("--est", type=float, default=8400, help="assumed seconds per flop before one has finished")
 args = ap.parse_args()
 
 
@@ -201,7 +203,8 @@ def solve_board(board, spot_t, ranges):
                 }
         nodes.append(node)
         for i in range(na):
-            queue.append(path + [i])
+            if on_map[i]:  # nothing behind an action the range ~never takes is trained or needed
+                queue.append(path + [i])
 
     st = get("/api/status")
     return {
@@ -222,9 +225,15 @@ def main():
     rhash = hashlib.sha256(json.dumps(ranges, sort_keys=True).encode()).hexdigest()[:16]
     os.makedirs(args.out, exist_ok=True)
     prog = open(os.path.join(args.out, "progress.txt"), "a")
+    start, longest = time.time(), 0.0
     for board in args.boards:
         dst = os.path.join(args.out, board + ".json.gz")
         if os.path.exists(dst):
+            continue
+        need = 1.1 * (longest or args.est)
+        if args.deadline and time.time() - start + need > args.deadline:
+            print(f"deadline: not starting {board} (needs ~{need:.0f}s)", flush=True)
+            prog.write(f"{board} NOT_STARTED deadline\n"); prog.flush()
             continue
         t0 = time.time()
         try:
@@ -244,6 +253,7 @@ def main():
                 f"iters={s['iterations']} exploit={s['exploit_pct']:.3f}% rss={s['peak_rss_mb']}MB "
                 f"nodes={len(res['nodes'])} turns={len(res['turn_starts'])} size={os.path.getsize(dst) // 1024}KB")
         print(line, flush=True)
+        longest = max(longest, time.time() - t0)
         prog.write(line + "\n"); prog.flush()
 
 

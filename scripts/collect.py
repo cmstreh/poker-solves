@@ -17,6 +17,8 @@ ap.add_argument("runs", nargs="*")
 ap.add_argument("--dest", required=True)
 ap.add_argument("--repo", default="cmstreh/poker-solves")
 ap.add_argument("--check-only", action="store_true")
+ap.add_argument("--ranges-file", help="with --spot-file: only keep downloaded flops solved with these ranges")
+ap.add_argument("--spot-file")
 args = ap.parse_args()
 dest = os.path.expanduser(args.dest)
 os.makedirs(dest, exist_ok=True)
@@ -26,7 +28,18 @@ def download(run):
     tmp = tempfile.mkdtemp(prefix="flops-")
     subprocess.run(["gh", "run", "download", str(run), "-R", args.repo, "-D", tmp, "-p", "flops-*"], check=True)
     n = 0
+    want = None
+    if args.ranges_file:
+        import hashlib
+        st, rg = json.load(open(args.spot_file)), json.load(open(args.ranges_file))
+        want = hashlib.sha256(json.dumps({"oop": rg[st["oop"]], "ip": rg[st["ip"]]}, sort_keys=True).encode()).hexdigest()[:16]
     for f in glob.glob(os.path.join(tmp, "*", "*.json.gz")):
+        if want:
+            with gzip.open(f, "rt") as fh:
+                h = json.load(fh)["meta"]["ranges_hash"]
+            if h != want:
+                print(f"skip {os.path.basename(f)}: ranges {h} != {want}")
+                continue
         shutil.copy2(f, os.path.join(dest, os.path.basename(f)))
         n += 1
     for f in glob.glob(os.path.join(tmp, "*", "progress.txt")):
@@ -44,9 +57,11 @@ def check(d):
     bad = []
     stack = d["spot"]["effective_stack"]
     pot0 = d["spot"]["starting_pot"]
-    lim = stack + pot0 + 1  # no EV can exceed everything in play
+    lim = pot0 + 2 * stack + 1  # pot-share EVs: at most the whole pot
     for n in d["nodes"]:
         tag = f"line {n['line']}"
+        if all(e is None or all(x is None for x in e) for e in n["ev"]):
+            continue  # behind an off-the-map action (older files): never reached, no values
         na = len(n["actions"])
         if abs(sum(n["share"]) - 1) > 0.02:
             bad.append(f"{tag}: action shares sum to {sum(n['share']):.3f}")
