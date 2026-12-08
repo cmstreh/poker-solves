@@ -107,11 +107,16 @@ def solve_board(board, spot_t, ranges):
     built = post("/api/spot", spot)
     post("/api/solve", {"max_iterations": args.max_iter, "target_exploit_pct": args.target})
     time.sleep(0.5)
+    last = 0
     while (st := get("/api/status"))["state"] in ("running", "solving", "building", "queued"):
+        if time.time() - last > 120:
+            last = time.time()
+            print(f"  {board} [{(time.time() - t0) / 60:.1f} min] iter {st.get('iteration')} exploit {st.get('exploit_pct'):.3f}%", flush=True)
         time.sleep(2)
     if st["state"] != "done":
         raise RuntimeError(f"solve ended {st['state']!r}: {st.get('error')}")
     solve_secs = time.time() - t0
+    print(f"  {board} solved in {solve_secs:.0f}s: iter {st.get('iteration')} exploit {st.get('exploit_pct'):.3f}%", flush=True)
     mem = dict(rss_mb())
 
     root = post("/api/node", {"path": []})
@@ -181,6 +186,7 @@ def solve_board(board, spot_t, ranges):
                     node["why"][str(t)] = {"error": str(e)[:300]}
                     continue
                 why_secs += time.time() - w0
+                print(f"  {board} WHY line {path} target {t}: {time.time() - w0:.0f}s aside={w.get('aside')}", flush=True)
                 assert [h["combo"] for h in w["hands"]] == combos[p] or len(w["hands"]) <= len(combos[p])
                 byc = {h["combo"]: h for h in w["hands"]}
                 node["why"][str(t)] = {
