@@ -28,13 +28,14 @@ jobs:
           git init -q gtopen && cd gtopen
           git remote add origin https://github.com/MatthewPDingle/GTOpen.git
           git fetch -q --depth 1 origin "$GTOPEN_SHA" && git checkout -q FETCH_HEAD
+          git apply ../patches/*.patch && git diff --stat
       - uses: actions/cache@v4
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
             gtopen/target
-          key: gtopen-server-${{ env.GTOPEN_SHA }}-${{ runner.os }}
+          key: gtopen-server-${{ env.GTOPEN_SHA }}-${{ hashFiles('patches/*.patch') }}-${{ runner.os }}
       - name: Build gto-server (CPU)
         working-directory: gtopen
         env:

@@ -1,0 +1,24 @@
+diff --git a/crates/solver/src/reasons.rs b/crates/solver/src/reasons.rs
+index aaae93a62..4211bbf73 100644
+--- a/crates/solver/src/reasons.rs
++++ b/crates/solver/src/reasons.rs
+@@ -210,6 +210,10 @@ pub struct ReasonsHand {
+     pub gain: Option<f32>,
+     /// The gain split into `PARTS`; sums to `gain`.
+     pub parts: Option<[f32; NP]>,
++    /// EV of the base / explained action on their own (same units and best-reply play
++    /// after each as `gain`, which is target_ev - base_ev). Added for the poker trainer.
++    pub base_ev: Option<f32>,
++    pub target_ev: Option<f32>,
+     /// Per part, the caller's opponent groups that make it up: (group, amount).
+     pub who: Vec<Vec<(u16, f32)>>,
+ }
+@@ -716,6 +720,8 @@ impl Solver {
+                     base_freq: plan.sigma_p[plan.base * nh + i],
+                     gain: live.then(|| ((acc.cfv_target[i] - acc.cfv_base[i]) / v) as f32),
+                     parts: live.then_some(parts),
++                    base_ev: live.then(|| (acc.cfv_base[i] / v) as f32),
++                    target_ev: live.then(|| (acc.cfv_target[i] / v) as f32),
+                     who,
+                 }
+             })

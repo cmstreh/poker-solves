@@ -4,7 +4,8 @@ Batch-solves heads-up no-limit hold'em postflop spots for study, using
 [GTOpen](https://github.com/MatthewPDingle/GTOpen) (Apache-2.0, by Matthew Dingle) on GitHub Actions runners.
 
 This repository holds only the batch scripts and the workflow. GTOpen is fetched at a pinned commit and
-built in the workflow; nothing from it is copied here.
+built in the workflow. `patches/` holds one small change applied before the build: GTOpen's WHY view also
+reports the best-reply EV of the two actions it compares (`base_ev`, `target_ev`), not just their difference.
 
 - `spots/`: the spot setups (pot, stacks, rake, bet sizes per street).
 - `ranges/`: the two players' starting ranges for each spot.

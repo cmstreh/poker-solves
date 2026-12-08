@@ -160,6 +160,13 @@ def solve_board(board, spot_t, ranges):
             kinds = [a["kind"] for a in n["actions"]]
             base = next((i for i, k in enumerate(kinds) if k in ("check", "call")), None)
             budget_left = not args.why_budget or why_secs < args.why_budget
+            aggressive = [t for t, k in enumerate(kinds) if k in ("bet", "raise", "allin")]
+            if base is None:
+                node["why_note"] = "no check or call here: WHY needs one as its base"
+            elif not aggressive:
+                node["why_note"] = "no bet or raise here: WHY needs one as its target; use br for the base"
+            elif not any(on_map[t] for t in aggressive) or not on_map[base]:
+                node["why_note"] = "no bet/raise the range plays >= 1%: WHY not run; use br (best-reply EV per action)"
             for t, k in enumerate(kinds):
                 if base is None or k not in ("bet", "raise", "allin") or not on_map[t] or not on_map[base]:
                     continue
@@ -179,6 +186,8 @@ def solve_board(board, spot_t, ranges):
                 node["why"][str(t)] = {
                     "base": base, "aside": w.get("aside"), "base_solved": w.get("base_solved"),
                     "target_solved": w.get("target_solved"),
+                    "base_ev": [r2(byc[c].get("base_ev")) if c in byc else None for c in combos[p]],
+                    "target_ev": [r2(byc[c].get("target_ev")) if c in byc else None for c in combos[p]],
                     "gain": [r2(byc[c]["gain"]) if c in byc else None for c in combos[p]],
                     "parts": [[r2(x) for x in byc[c]["parts"]] if c in byc else None for c in combos[p]],
                     **({"who": [[[[g, r2(v)] for g, v in part if abs(v) >= 0.05] for part in byc[c]["who"]]
