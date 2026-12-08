@@ -39,7 +39,8 @@ included) or the fold entry of `ev`: a fold has no later play, so its `ev` is ex
 
 `line` (as above, ending where the turn card comes), `pot`, `put`, `reach[p][h]`: each player's reach
 into the turn by combo (includes the starting range weight). To solve the turn on its own, use
-`reach` as the range weights, the pot as `pot`, and the stack as `effective_stack - max(put)`.
+`reach` as the range weights, the pot as `pot`, and the stack as `effective_stack - (max(put) - starting_pot / 2)`: `put` includes each
+player's half of the starting pot (check-check: `put` = [27.5, 27.5], `pot` = 55).
 
 ## Hand classes (`groups`)
 
@@ -54,3 +55,11 @@ has the fields of a flop-file node (`line`, `player`, `pot`, `put`, `actions`, `
 `hero_action` (index of the action matched to the job's last step) and `hero_amount_asked`. `line` here
 is the action indices in the re-solved tree. WHY is run only for the hero's action (vs check/call) and
 uses no hand groups. An off-the-map hero action (< 1% of the range) has `br` null and a `why_note`.
+
+## Library folder (`collect.py` output)
+
+`<dest>/<board>.json.gz` per flop and `<dest>/index.json`: `{spot, grid, ranges_hash: [..], gtopen_sha: [..],
+units, schema, flops: [{board, file, weight, iso_weight, weight_184, exploit_pct, iterations, wall_secs,
+why_secs, why_skipped, peak_rss_mb, ok}]}`. `weight` = `iso_weight` = how many of the 22,100 raw flops the
+board stands for (use it to deal flops in proportion); `weight_184` = its multiplicity in GTOpen's 184-flop
+subset. `ok` = passed collect.py's checks.

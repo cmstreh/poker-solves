@@ -121,7 +121,7 @@ def main():
                                             "max_raises", "oop", "ip")}
         index["ranges_hash"].add(d["meta"]["ranges_hash"])
         index["gtopen_sha"].add(d["meta"]["gtopen_sha"])
-        index["flops"].append({"board": b, "file": os.path.basename(f), "iso_weight": iso.get(b),
+        index["flops"].append({"board": b, "file": os.path.basename(f), "weight": iso.get(b), "iso_weight": iso.get(b),
                                "weight_184": sub184.get(b, 0), "exploit_pct": d["solve"]["exploit_pct"],
                                "iterations": d["solve"]["iterations"], "wall_secs": d["solve"]["wall_secs"],
                                "why_secs": d["solve"]["why_secs"], "why_skipped": d["solve"]["why_skipped"],
