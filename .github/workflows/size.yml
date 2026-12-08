@@ -1,0 +1,37 @@
+# Reports GTOpen tree memory for several bet-size grids (no solving).
+name: Size grids
+on:
+  workflow_dispatch:
+    inputs:
+      ranges: { description: "ranges file in ranges/", default: "size_wide" }
+      boards: { description: "boards", default: "Ah7d2c Td9d6h 8c8d3s" }
+permissions:
+  contents: read
+env:
+  GTOPEN_SHA: 4fa324ce48213d96a2d34cf1a58bd478558fdca2
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get GTOpen
+        run: |
+          git init -q gtopen && cd gtopen
+          git remote add origin https://github.com/MatthewPDingle/GTOpen.git
+          git fetch -q --depth 1 origin "$GTOPEN_SHA" && git checkout -q FETCH_HEAD
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            gtopen/target
+          key: gtopen-server-${{ env.GTOPEN_SHA }}-${{ runner.os }}
+      - name: Build
+        working-directory: gtopen
+        env: { RUSTFLAGS: "-A dangerous_implicit_autorefs" }
+        run: rustup update stable && rustup default stable && cargo build --release -p server
+      - name: Size
+        run: |
+          mkdir srv && (cd srv && SOLVER_MEM_MB=1 GTOPEN_HOST=127.0.0.1 PORT=3737 nohup ../gtopen/target/release/gto-server > ../server.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3737/api/status > /dev/null && break; sleep 1; done
+          for b in ${{ github.event.inputs.boards }}; do echo "== $b"; python3 scripts/size_grid.py spots/btn_bb_srp.json ranges/${{ github.event.inputs.ranges }}.json $b; done
