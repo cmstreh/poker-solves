@@ -1,0 +1,95 @@
+# Batch-solves heads-up postflop spots with GTOpen (Apache-2.0, github.com/MatthewPDingle/GTOpen).
+# One build job, then up to 20 shard jobs in parallel; each shard solves its share of the flop list
+# and uploads one gzipped JSON per flop (schema: docs/SCHEMA.md).
+name: Solve flops
+on:
+  workflow_dispatch:
+    inputs:
+      spot:    { description: "spot file in spots/", default: "btn_bb_srp" }
+      ranges:  { description: "ranges file in ranges/", default: "btn_bb_srp" }
+      flops:   { description: "flop count from GTOpen's canonical subset (184, 95, 0 = all 1755), or a list file in flops/", default: "184" }
+      skip:    { description: "optional list file of boards already solved (one per line)", default: "" }
+      shards:  { description: "parallel jobs (1-20)", default: "20" }
+      target:  { description: "target exploitability, % of pot", default: "0.3" }
+      why:     { description: "also store WHY splits (slower)", default: "yes" }
+      why_budget: { description: "max WHY seconds per flop (0 = no limit)", default: "900" }
+      limit:   { description: "solve at most this many flops per shard (0 = all)", default: "0" }
+permissions:
+  contents: read
+env:
+  GTOPEN_SHA: 4fa324ce48213d96a2d34cf1a58bd478558fdca2
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get GTOpen (pinned, full tree; the solver embeds files from cache/ and research/)
+        run: |
+          git init -q gtopen && cd gtopen
+          git remote add origin https://github.com/MatthewPDingle/GTOpen.git
+          git fetch -q --depth 1 origin "$GTOPEN_SHA" && git checkout -q FETCH_HEAD
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            gtopen/target
+          key: gtopen-server-${{ env.GTOPEN_SHA }}-${{ runner.os }}
+      - name: Build gto-server (CPU)
+        working-directory: gtopen
+        env:
+          RUSTFLAGS: "-A dangerous_implicit_autorefs"
+        run: |
+          rustup update stable && rustup default stable
+          cargo build --release -p server
+          mkdir -p ../dist && cp target/release/gto-server ../dist/
+      - name: Flop list
+        run: |
+          f="${{ github.event.inputs.flops }}"
+          if [ -f "flops/$f" ]; then cut -d" " -f1 "flops/$f" > dist/todo.txt
+          else python3 scripts/flops.py "$f" | cut -d" " -f1 > dist/todo.txt; fi
+          if [ -n "${{ github.event.inputs.skip }}" ]; then grep -vxF -f "${{ github.event.inputs.skip }}" dist/todo.txt > t && mv t dist/todo.txt; fi
+          wc -l dist/todo.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: build, path: dist, retention-days: 7 }
+
+  shard:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: build, path: dist }
+      - name: Solve this shard's flops
+        env:
+          SHARDS: ${{ github.event.inputs.shards }}
+          LIMIT: ${{ github.event.inputs.limit }}
+        run: |
+          [ "${{ matrix.shard }}" -ge "$SHARDS" ] && { echo "shard not used"; exit 0; }
+          awk -v n="$SHARDS" -v k="${{ matrix.shard }}" '(NR-1)%n==k' dist/todo.txt > mine.txt
+          [ "$LIMIT" != "0" ] && head -n "$LIMIT" mine.txt > m && mv m mine.txt
+          echo "flops: $(tr '\n' ' ' < mine.txt)"; nproc; free -m
+          chmod +x dist/gto-server
+          mkdir -p srv && (cd srv && SOLVER_THREADS=$(nproc) GTOPEN_HOST=127.0.0.1 PORT=3737 nohup ../dist/gto-server > ../server.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3737/api/status > /dev/null && break; sleep 1; done
+          WHY=""; [ "${{ github.event.inputs.why }}" = "yes" ] && WHY="--why --why-who --why-budget ${{ github.event.inputs.why_budget }}"
+          # stop starting new flops after ~5h so the job can upload before the 6h limit
+          timeout 18600 python3 scripts/solve_flop.py --spot spots/${{ github.event.inputs.spot }}.json \
+            --ranges ranges/${{ github.event.inputs.ranges }}.json --out out --target ${{ github.event.inputs.target }} \
+            $WHY $(cat mine.txt) || echo "stopped: $?"
+      - name: Server log (tail)
+        if: always()
+        run: tail -30 server.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flops-${{ github.event.inputs.spot }}-shard-${{ matrix.shard }}
+          path: out
+          retention-days: 30
+          if-no-files-found: ignore

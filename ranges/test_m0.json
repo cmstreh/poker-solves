@@ -1,0 +1,5 @@
+{
+ "about": "TEST ONLY: placeholder ranges from the trainer's M0 check, not the preflop solve",
+ "bb": "99-22,KJs-K2s,KJo-K7o,A7s,A7o,A5s-A2s,Q7s,J7s,T7s,98s,97s,87s,76s,75s,74s,73s,65s,64s,54s,53s,43s,QJs,QTs,JTs,J9s,T9s,Q9s,AJs-A8s:0.6,AJo-A8o:0.5",
+ "btn": "22+,A2s+,K2s+,Q5s+,J7s+,T7s+,96s+,85s+,74s+,64s+,53s+,43s,A2o+,K9o+,Q9o+,J9o+,T9o"
+}
