@@ -1,0 +1,49 @@
+# Grades one off-grid flop size: re-solves the flop with that size added and saves the decision node
+# (scripts/offgrid.py, result format in docs/SCHEMA.md). Dispatched by a script with one JSON input.
+name: Off-grid flop
+run-name: offgrid ${{ fromJSON(inputs.job).id }}
+on:
+  workflow_dispatch:
+    inputs:
+      job: { description: "job JSON (see scripts/offgrid.py)", required: true }
+permissions:
+  contents: read
+env:
+  GTOPEN_SHA: 4fa324ce48213d96a2d34cf1a58bd478558fdca2
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get GTOpen (pinned)
+        run: |
+          git init -q gtopen && cd gtopen
+          git remote add origin https://github.com/MatthewPDingle/GTOpen.git
+          git fetch -q --depth 1 origin "$GTOPEN_SHA" && git checkout -q FETCH_HEAD
+          git apply ../patches/*.patch
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            gtopen/target
+          key: gtopen-server-${{ env.GTOPEN_SHA }}-${{ hashFiles('patches/*.patch') }}-${{ runner.os }}
+      - name: Build gto-server (CPU)
+        working-directory: gtopen
+        env: { RUSTFLAGS: "-A dangerous_implicit_autorefs" }
+        run: rustup update stable && rustup default stable && cargo build --release -p server
+      - name: Solve and extract
+        env:
+          JOB: ${{ inputs.job }}
+        run: |
+          (cd gtopen && SOLVER_THREADS=$(nproc) GTOPEN_HOST=127.0.0.1 PORT=3737 nohup ./target/release/gto-server > ../server.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3737/api/status > /dev/null && break; sleep 1; done
+          python3 scripts/offgrid.py "$JOB" --out out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offgrid-${{ fromJSON(inputs.job).id }}
+          path: out
+          retention-days: 7
+          if-no-files-found: ignore

@@ -45,3 +45,12 @@ into the turn by combo (includes the starting range weight). To solve the turn o
 
 0 sets, two pair, straights and flushes; 1 top pair or overpair; 2 second pair; 3 weaker pairs;
 4 straight draws (open-ended or gutshot, 4 to a straight); 5 flush draws (4 to a flush); 6 nothing.
+
+## Off-grid result (`offgrid.yml`, artifact `offgrid-<id>`, file `result.json`)
+
+`{job, ok, error?, solve: {iterations, exploit_pct, solver_secs, wall_secs, tree}, spot, node}`, where `node`
+has the fields of a flop-file node (`line`, `player`, `pot`, `put`, `actions`, `share`, `reach`, `strategy`,
+`ev`, `br`, `why`) plus `combos` (the acting player's combos, aligned to every per-hand array),
+`hero_action` (index of the action matched to the job's last step) and `hero_amount_asked`. `line` here
+is the action indices in the re-solved tree. WHY is run only for the hero's action (vs check/call) and
+uses no hand groups. An off-the-map hero action (< 1% of the range) has `br` null and a `why_note`.
