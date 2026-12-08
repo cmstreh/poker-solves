@@ -36,6 +36,9 @@ def download(run):
     return n
 
 
+UNITS = []  # largest |br - put - base_ev| per WHY split, in chips
+
+
 def check(d):
     """Returns a list of problems (empty = fine)."""
     bad = []
@@ -82,6 +85,11 @@ def check(d):
         for t, w in n["why"].items():
             if "error" in w:
                 continue
+            # units cross-check: patched base_ev vs best-reply EV of the base action minus this player's put
+            gaps = [abs((br[w["base"]] - n["put"][n["player"]]) - be) for br, be in zip(n["br"], w.get("base_ev", []))
+                    if br is not None and be is not None and br[w["base"]] is not None]
+            if gaps:
+                UNITS.append(max(gaps))
             for h, (g, parts) in enumerate(zip(w["gain"], w["parts"])):
                 if g is not None and parts is not None and abs(sum(parts) - g) > 0.05 + 0.01 * abs(g):
                     bad.append(f"{tag}: WHY parts of {d['combos'][n['player']][h]} sum to {sum(parts):.2f}, gain {g}")
@@ -124,6 +132,9 @@ def main():
     index["schema"] = "SCHEMA.md"
     json.dump(index, open(os.path.join(dest, "index.json"), "w"), indent=1)
     print(f"{len(files)} flops in {dest}; {problems} with problems; ranges hashes {index['ranges_hash']}")
+    if UNITS:
+        UNITS.sort()
+        print(f"units check (br - put vs WHY base_ev), chips: median {UNITS[len(UNITS) // 2]:.3f}, max {UNITS[-1]:.3f} over {len(UNITS)} splits")
 
 
 if __name__ == "__main__":

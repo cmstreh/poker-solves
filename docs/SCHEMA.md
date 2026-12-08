@@ -28,9 +28,12 @@ One gzipped JSON object per flop. **Units: chips, 1 bb = 10 chips.** Player 0 = 
 | `strategy[h]` | solver frequency per action, `null` when reach is 0 |
 | `ev[h]` | GTOpen's node EV per action (pot-share convention). **Not for grading**: for an action a hand never takes, the play after it was never trained for that hand, so this is biased low |
 | `br[h]` | **the grading number**: each action's EV when the hand plays its best reply afterwards against the opponent's solved strategy (GTOpen `/api/exploit`). Same convention as `ev`, so only differences between actions mean anything: `br[h][a] - br[h][b]` is what a over b is worth for that hand. `null` for an action whose `share` < `off_map_share` (1%): the opponent never learned to play against it, so no per-hand value is trustworthy ("off the map") |
-| `why` | `{ "<target action index>": {base, aside, base_solved, target_solved, gain[h], parts[h], who[h]} }`: GTOpen's WHY split of a bet/raise against the check/call at this node. `gain[h]` = target minus base with best replies after both (matches `br` differences up to solve noise). `parts[h]` = 8 numbers in the order `value, denial, bluff, draw, lost, pays, bloat, raised`, summing to `gain`. `who[h][part]` = `[[group, chips], ...]` the opponent hand classes behind each part (entries under 0.05 chips dropped). Missing for off-the-map actions, and when the per-flop WHY time budget ran out (`solve.why_skipped` counts those) |
+| `why` | `{ "<target action index>": {base, aside, base_solved, target_solved, base_ev[h], target_ev[h], gain[h], parts[h], who[h]} }`: GTOpen's WHY split of a bet/raise against the check/call at this node. `gain[h]` = target minus base with best replies after both (matches `br` differences up to solve noise). `base_ev[h]` / `target_ev[h]` = each of the two actions' best-reply EV on its own (from the patch in `patches/`), `gain = target_ev - base_ev`; they leave out the `put` offset that `ev`/`br` include, so expect `br[h][a] - put[player] ≈ base_ev[h]` (the collector reports the largest gap). `parts[h]` = 8 numbers in the order `value, denial, bluff, draw, lost, pays, bloat, raised`, summing to `gain`. `who[h][part]` = `[[group, chips], ...]` the opponent hand classes behind each part (entries under 0.05 chips dropped). Missing for off-the-map actions, and when the per-flop WHY time budget ran out (`solve.why_skipped` counts those) |
 
-WHY only exists for a bet or raise compared with a check or a call (GTOpen's rule). For fold-vs-call use `br`.
+WHY only exists for a bet or raise compared with a check or a call (GTOpen's rule). It is run for every bet/raise the
+range plays >= 1% against the check/call at that node (so facing a bet: base = call, target = each such raise).
+When it can't run, `why_note` on the node says why. For fold vs call use `br` (it has every action, fold
+included) or the fold entry of `ev`: a fold has no later play, so its `ev` is exact.
 
 ## `turn_starts[i]`
 

@@ -1,21 +1,53 @@
 {
-  "name": "btn_bb_srp",
-  "about": "100bb cash, Button opens 2.5bb, Big Blind calls (Small Blind folded). Chips: 1 bb = 10.",
-  "oop": "bb",
-  "ip": "btn",
-  "spot": {
-    "starting_pot": 55,
-    "effective_stack": 975,
-    "rake_pct": 5,
-    "rake_cap": 30,
-    "add_allin": true,
-    "max_raises": 3,
-    "positions": ["BB", "BTN"],
-    "oop": [{"bet": "", "raise": "3x", "donk": ""},
-            {"bet": "50,75,125", "raise": "3x", "donk": ""},
-            {"bet": "50,75,125", "raise": "3x", "donk": ""}],
-    "ip":  [{"bet": "25,33,50,75,100,150", "raise": "3x", "donk": ""},
-            {"bet": "50,75,125", "raise": "3x", "donk": ""},
-            {"bet": "50,75,125", "raise": "3x", "donk": ""}]
-  }
+ "name": "btn_bb_srp",
+ "about": "100bb cash, Button opens 2.5bb, Big Blind calls (Small Blind folded). Chips: 1 bb = 10.",
+ "oop": "bb",
+ "ip": "btn",
+ "spot": {
+  "starting_pot": 55,
+  "effective_stack": 975,
+  "rake_pct": 5,
+  "rake_cap": 30,
+  "add_allin": true,
+  "max_raises": 3,
+  "positions": [
+   "BB",
+   "BTN"
+  ],
+  "oop": [
+   {
+    "bet": "",
+    "raise": "3x",
+    "donk": ""
+   },
+   {
+    "bet": "50,100",
+    "raise": "3x",
+    "donk": ""
+   },
+   {
+    "bet": "75",
+    "raise": "3x",
+    "donk": ""
+   }
+  ],
+  "ip": [
+   {
+    "bet": "25,33,50,75,100,150",
+    "raise": "3x",
+    "donk": ""
+   },
+   {
+    "bet": "50,100",
+    "raise": "3x",
+    "donk": ""
+   },
+   {
+    "bet": "75",
+    "raise": "3x",
+    "donk": ""
+   }
+  ]
+ },
+ "grid_note": "Measured on a 16 GB runner (wide ranges, ~590 combos a side): this grid ~8.5 GB solver data + ~0.3 GB tree. The plan's turn/river 50,75,125 needed ~22 GB."
 }
