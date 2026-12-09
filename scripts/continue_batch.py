@@ -57,7 +57,7 @@ todo = [b for b in want if b not in have]
 print(f"{len(want) - len(todo)}/{len(want)} flops in {dest}; {len(running)} run(s) in progress")
 if todo and not running:
     cmd = ["workflow", "run", "solve.yml", "-f", f"spot={args.spot}", "-f", f"ranges={args.ranges}",
-           "-f", f"todo={' '.join(todo)}", "-f", "shards=20", "-f", "why=yes"]
+           "-f", f"todo={' '.join(todo)}", "-f", "shards=18", "-f", "why=yes", "-f", "why_budget=1200"]
     if args.dry_run:
         print("would dispatch", len(todo), "flops")
     else:
