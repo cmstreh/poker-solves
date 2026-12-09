@@ -1,0 +1,141 @@
+subject,program_slug,record_slug,findings_file,findings_line,title,token_overlap
+math,singapore-math,singapore-math-mif-2--2009-edition,new,11,"Math in Focus Grade 2 (2020 Edition, Singapore Math by Marshall Cavendish / HMH)",0.86
+math,singapore-math,singapore-math-mif-3--2009-edition,master,34,Math in Focus Grade 3,0.86
+math,singapore-math,singapore-math-mif-3--2020-edition,master,34,Math in Focus Grade 3,0.86
+math,singapore-math,singapore-math-mif-4--2009-edition,master,68,Math in Focus Grade 4 (Singapore Math based),0.86
+math,singapore-math,singapore-math-mif-4--2020-edition,master,68,Math in Focus Grade 4 (Singapore Math based),0.86
+math,singapore-math,singapore-math-mif-5--2009-edition,master,94,Math in Focus Grade 5 (Singapore Math),0.86
+math,singapore-math,singapore-math-mif-5--2020-edition,master,94,Math in Focus Grade 5 (Singapore Math),0.86
+math,singapore-math,singapore-math-nem-1,master,8,Dimensions Math Grade 1 (Textbook 1A/1B),0.75
+math,singapore-math,singapore-math-nem-1,master,204,Dimensions Math Grade 1 (1A/1B),0.75
+math,singapore-math,singapore-math-nem-2,new,11,"Math in Focus Grade 2 (2020 Edition, Singapore Math by Marshall Cavendish / HMH)",0.75
+math,singapore-math,singapore-math-nem-3,master,34,Math in Focus Grade 3,0.75
+math,singapore-math,singapore-math-nem-3,master,205,Dimensions Math Grade 3 (3A/3B),0.75
+math,singapore-math,singapore-math-nem-3,master,233,Dimensions Math Grade 3,0.75
+math,singapore-math,singapore-math-nem-4,master,68,Math in Focus Grade 4 (Singapore Math based),0.75
+math,singapore-math,singapore-math-nsm-2,new,11,"Math in Focus Grade 2 (2020 Edition, Singapore Math by Marshall Cavendish / HMH)",0.75
+math,singapore-math,singapore-math-nsm-3,master,34,Math in Focus Grade 3,0.75
+math,singapore-math,singapore-math-nsm-3,master,205,Dimensions Math Grade 3 (3A/3B),0.75
+math,singapore-math,singapore-math-nsm-3,master,233,Dimensions Math Grade 3,0.75
+math,singapore-math,singapore-math-nsm-4,master,68,Math in Focus Grade 4 (Singapore Math based),0.75
+math,singapore-math,singapore-math-pm2022-1,master,8,Dimensions Math Grade 1 (Textbook 1A/1B),0.75
+math,singapore-math,singapore-math-pm2022-1,master,204,Dimensions Math Grade 1 (1A/1B),0.75
+math,singapore-math,singapore-math-pm2022-2,new,11,"Math in Focus Grade 2 (2020 Edition, Singapore Math by Marshall Cavendish / HMH)",0.75
+math,singapore-math,singapore-math-pm2022-3,master,34,Math in Focus Grade 3,0.75
+math,singapore-math,singapore-math-pm2022-3,master,205,Dimensions Math Grade 3 (3A/3B),0.75
+math,singapore-math,singapore-math-pm2022-3,master,233,Dimensions Math Grade 3,0.75
+math,singapore-math,singapore-math-pm2022-4,master,68,Math in Focus Grade 4 (Singapore Math based),0.75
+math,singapore-math,singapore-math-pm2022-5,master,94,Math in Focus Grade 5 (Singapore Math),0.75
+math,schaums-outlines,schaums-beginning-calculus--3rd-edition,master,10,Schaum’s Outline of Advanced Calculus 3rd Edition (Wrede/Spiegel),0.75
+math,schaums-outlines,schaums-college-algebra--5th-edition,master,85,Schaum’s Outline of Linear Algebra (5th/6th ed.),0.75
+math,connected-math,connected-math-grade-6--cmp2,master,18,Connected Mathematics Grade 6 (CMP3),0.75
+math,school-zone-math,school-zone-math-stickers-workbook,master,19,School Zone Math Workbooks (e.g. Giant Math Readiness Math Basics series),0.8
+math,singapore-math-practice,singapore-math-practice-1a,master,6,Primary Mathematics 1A (Common Core / Standards Edition),0.75
+math,singapore-math-practice,singapore-math-practice-1a,master,7,Primary Mathematics Student Book 1A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-1a,master,135,Primary Mathematics Student Book 1A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-2a,master,88,Primary Mathematics Student Book / Home Instructor’s Guide 2A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-2a,master,180,Primary Mathematics Student Book 2A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-2a,new,44,Primary Mathematics Student Book 2A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-2b,new,58,Primary Mathematics Student Book 2B (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-3a,master,30,Primary Mathematics 3A,0.75
+math,singapore-math-practice,singapore-math-practice-3a,master,113,Primary Mathematics Student Book 3A or 3B (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-3a,new,14,Dimensions Math Textbook 3A,0.75
+math,singapore-math-practice,singapore-math-practice-3a,new,65,Primary Mathematics Student Book 3A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-3b,master,113,Primary Mathematics Student Book 3A or 3B (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-3b,master,158,Primary Mathematics Student Book 3B (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-3b,new,4,Primary Mathematics Student Book 3B (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-4a,master,47,Primary Mathematics Student Book 4A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-4a,master,153,Primary Mathematics Student Book 4A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-4a,new,34,Dimensions Math Textbook 4A,0.75
+math,singapore-math-practice,singapore-math-practice-4a,new,74,Primary Mathematics Student Book 4A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-4b,new,84,Primary Mathematics Student Book 4B (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-5a,master,61,Primary Mathematics Student Book 5A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-5a,master,147,Primary Mathematics Student Book 5A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-5a,new,43,Dimensions Math Textbook 5A,0.75
+math,singapore-math-practice,singapore-math-practice-5a,new,94,Primary Mathematics Student Book 5A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-5b,new,57,Dimensions Math Textbook 5B,0.75
+math,singapore-math-practice,singapore-math-practice-5b,new,107,Primary Mathematics Student Book 5B (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-6a,master,77,Primary Mathematics Student Book / Teacher's Guide 6A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-6a,master,124,Primary Mathematics Student Book 6A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-6a,new,64,Dimensions Math Textbook 6A,0.75
+math,singapore-math-practice,singapore-math-practice-6a,new,114,Primary Mathematics Student Book 6A (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-6b,master,168,Primary Mathematics Student Book 6B (2022 Edition),0.75
+math,singapore-math-practice,singapore-math-practice-6b,new,73,Dimensions Math Textbook 6B,0.75
+math,singapore-math-practice,singapore-math-practice-6b,new,123,Primary Mathematics Student Book 6B (2022 Edition),0.75
+math,carson-dellosa-4-today,math-4-today-1,new,86,"Math Mammoth Grade 1-A Worktext (Light Blue Series, 2026 Edition)",0.75
+math,carson-dellosa-4-today,math-4-today-3,master,32,Teaching Textbooks Math 3 / Math 4,0.75
+math,carson-dellosa-4-today,math-4-today-4,master,48,Beast Academy Level 4 (Math 4A-4D),0.75
+math,carson-dellosa-4-today,math-4-today-4,master,53,Spectrum Math Grade 4,0.75
+math,carson-dellosa-4-today,math-4-today-4,master,62,Saxon Math Intermediate 4,0.75
+math,carson-dellosa-4-today,math-4-today-4,master,68,Math in Focus Grade 4 (Singapore Math based),0.75
+math,carson-dellosa-4-today,math-4-today-4,master,101,LIFEPAC Math Grade 4,0.75
+math,carson-dellosa-4-today,math-4-today-4,master,108,Everyday Mathematics Grade 4,0.75
+math,carson-dellosa-4-today,math-4-today-4,master,119,Horizons Math Grade 4,0.75
+math,carson-dellosa-4-today,math-4-today-4,master,141,Beast Academy Level 4 (Math 4A-4D),0.75
+math,carson-dellosa-4-today,math-4-today-4,master,143,Math in Focus Grade 4,0.75
+math,carson-dellosa-4-today,math-4-today-4,master,187,Horizons Math Grade 4,0.75
+math,carson-dellosa-4-today,math-4-today-4,master,203,Math Mammoth Grade 4 (4-A and 4-B Worktexts),0.75
+math,carson-dellosa-4-today,math-4-today-4,master,211,Rod and Staff Math Grade 4 (Progressing with Arithmetic),0.75
+math,carson-dellosa-4-today,math-4-today-4,master,213,Dimensions Math Grade 4,0.75
+math,carson-dellosa-4-today,math-4-today-4,master,236,Saxon Math Intermediate 4 (School Edition),0.75
+math,carson-dellosa-4-today,math-4-today-4,new,15,Math Mammoth Grade 4-A Worktext (Light Blue Series),0.75
+math,carson-dellosa-4-today,math-4-today-4,new,25,BJU Press Math 4 (4th Edition) Student Worktext,0.75
+math,carson-dellosa-4-today,math-4-today-4,new,162,The Good and the Beautiful (Simply Good and Beautiful) Math 4 Course Book,0.75
+math,carson-dellosa-4-today,math-4-today-5,master,73,BJU Press Math 4 or Math 5 (various editions),0.75
+math,carson-dellosa-4-today,math-4-today-5,master,83,Horizons Math Grade 4 or Grade 5,0.75
+math,carson-dellosa-4-today,math-4-today-5,master,190,Saxon Math 5/4,0.75
+math,carson-dellosa-4-today,math-4-today-5,master,232,Saxon Math 5/4 (3rd Edition / Homeschool),0.75
+math,bju-math,bju-math-4--1st-edition,new,25,BJU Press Math 4 (4th Edition) Student Worktext,0.75
+math,bju-math,bju-math-5--1st-edition,master,220,BJU Press Math Grade 5 (4th Edition),0.75
+math,bju-math,bju-math-5--1st-edition,new,52,BJU Press Math 5 (4th Edition) Student Worktext,0.75
+math,spectrum-math,spectrum-math-4-2007-edition,master,53,Spectrum Math Grade 4,0.75
+math,spectrum-math,spectrum-math-7-2007-edition,master,174,Spectrum Math Grade 7,0.75
+math,math-medic,math-medic-algebra-1,master,185,Math-U-See Algebra 1 (Legacy),0.75
+math,skill-sharpeners-math,skill-sharpeners-math-5,master,218,Rod and Staff Math Grade 5 (Gaining Skill with Arithmetic),0.75
+math,everyday-math,everyday-math-em1-1,master,16,Everyday Mathematics Grade 1 (CCSS / 3rd / 4th ed.),0.75
+math,everyday-math,everyday-math-em1-3,master,36,Everyday Mathematics Grade 3,0.75
+math,everyday-math,everyday-math-em1-5,master,50,Everyday Mathematics Grade 5,0.75
+math,exploring-creation-math,exploring-creation-math-level-1,new,59,"Apologia Exploring Creation with Physical Science, 4th Edition (Textbook)",0.75
+math,exploring-creation-math,exploring-creation-math-level-1,new,60,"Apologia Exploring Creation with Physical Science, 3rd Edition (Textbook)",0.75
+math,exploring-creation-math,exploring-creation-math-level-3,master,209,Rod and Staff Math Grade 3 (Exploring Arithmetic,0.75
+math,essential-math,essential-math-kindergarten-b,new,148,Singapore Math Essential Math Kindergarten A (Textbook),0.75
+math,math-u-see,math-u-see-pre-algebra-plus,master,161,Math-U-See Pre-Algebra,0.83
+la,words-their-way,words-their-way-wsia-a,master,25,Words Their Way Word Study,0.75
+la,words-their-way,words-their-way-wsia-a,master,60,Words Their Way Word Study (Stages / Within Word Pattern etc.),0.75
+la,words-their-way,words-their-way-wsia-a,master,102,Words Their Way Within Word Pattern Spellers,0.75
+la,open-court-reading,open-court-reading-1-2023,master,26,Open Court Reading Grade 1,0.8
+la,open-court-reading,open-court-reading-2-2023,master,84,Open Court Reading Grade 2,0.8
+la,all-about-spelling,all-about-spelling-1-first,master,24,All About Spelling Level 1,0.8
+la,all-about-spelling,all-about-spelling-1-first,master,215,All About Spelling Level 1,0.8
+la,all-about-spelling,all-about-spelling-2-color,master,52,All About Spelling Level 2,0.8
+la,all-about-spelling,all-about-spelling-2-color,master,157,All About Spelling Level 2,0.8
+la,all-about-spelling,all-about-spelling-2-first,master,52,All About Spelling Level 2,0.8
+la,all-about-spelling,all-about-spelling-2-first,master,157,All About Spelling Level 2,0.8
+la,all-about-spelling,all-about-spelling-3-color,master,67,All About Spelling Level 3,0.8
+la,all-about-spelling,all-about-spelling-3-first,master,67,All About Spelling Level 3,0.8
+la,all-about-spelling,all-about-spelling-4-color,master,87,All About Spelling Level 4,0.8
+la,all-about-spelling,all-about-spelling-4-color,master,146,All About Spelling Level 4,0.8
+la,all-about-spelling,all-about-spelling-4-first,master,87,All About Spelling Level 4,0.8
+la,all-about-spelling,all-about-spelling-4-first,master,146,All About Spelling Level 4,0.8
+la,all-about-spelling,all-about-spelling-5-first,master,106,All About Spelling Level 5,0.8
+la,all-about-spelling,all-about-spelling-5-first,master,167,All About Spelling Level 5,0.8
+la,all-about-spelling,all-about-spelling-6-first,master,111,All About Spelling Level 6,0.8
+la,all-about-spelling,all-about-spelling-6-first,master,178,All About Spelling Level 6,0.8
+la,all-about-spelling,all-about-spelling-7-first,master,115,All About Spelling Level 7,0.8
+la,all-about-spelling,all-about-spelling-7-first,master,179,All About Spelling Level 7,0.8
+la,all-about-reading,all-about-reading-1-first,master,43,All About Reading Level 1,0.8
+la,all-about-reading,all-about-reading-1-first,master,152,All About Reading Level 1,0.8
+la,all-about-reading,all-about-reading-1-first,master,192,All About Reading Level 1,0.8
+la,all-about-reading,all-about-reading-1-first,master,228,All About Reading Level 1,0.8
+la,carson-dellosa-grammar,carson-dellosa-grammar-1-2,master,13,Spectrum Math Grade 1-2 (and similar),0.8
+science,exploring-creation,exploring-creation-chemistry--2nd-edition,master,223,Exploring Creation with Astronomy (2nd Edition,0.75
+science,singapore-primary-science,singapore-primary-science-5a,master,61,Primary Mathematics Student Book 5A (2022 Edition),0.75
+science,singapore-primary-science,singapore-primary-science-5a,master,147,Primary Mathematics Student Book 5A (2022 Edition),0.75
+science,singapore-primary-science,singapore-primary-science-5a,new,94,Primary Mathematics Student Book 5A (2022 Edition),0.75
+science,singapore-primary-science,singapore-primary-science-5b,new,107,Primary Mathematics Student Book 5B (2022 Edition),0.75
+science,singapore-primary-science,singapore-primary-science-6a,master,77,Primary Mathematics Student Book / Teacher's Guide 6A (2022 Edition),0.75
+science,singapore-primary-science,singapore-primary-science-6a,master,124,Primary Mathematics Student Book 6A (2022 Edition),0.75
+science,singapore-primary-science,singapore-primary-science-6a,new,114,Primary Mathematics Student Book 6A (2022 Edition),0.75
+science,singapore-primary-science,singapore-primary-science-6b,master,168,Primary Mathematics Student Book 6B (2022 Edition),0.75
+science,singapore-primary-science,singapore-primary-science-6b,new,123,Primary Mathematics Student Book 6B (2022 Edition),0.75
+lang,bju-spanish,bju-spanish-1--4th-edition,master,11,BJU Press Math 1 (4th/5th Edition),0.75

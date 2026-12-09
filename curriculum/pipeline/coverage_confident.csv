@@ -1,0 +1,34 @@
+subject,program_slug,record_slug,findings_file,findings_line,title,token_overlap
+math,singapore-math,singapore-math-mif-2--2020-edition,new,11,"Math in Focus Grade 2 (2020 Edition, Singapore Math by Marshall Cavendish / HMH)",1.0
+math,schaums-outlines,schaums-advanced-calculus--3rd-edition,master,10,Schaum’s Outline of Advanced Calculus 3rd Edition (Wrede/Spiegel),1.0
+math,schaums-outlines,schaums-calculus--6th-edition,master,5,Schaum’s Outline of Calculus 6th Edition (Ayres/Mendelson),1.0
+math,schaums-outlines,schaums-calculus--6th-edition,master,80,Schaum’s Outline of Calculus (various editions e.g. 5th/6th/7th),1.0
+math,schaums-outlines,schaums-calculus--7th-edition,master,80,Schaum’s Outline of Calculus (various editions e.g. 5th/6th/7th),1.0
+math,schaums-outlines,schaums-geometry--5th-edition,master,103,Schaum’s Outline of Geometry (4th/5th/6th ed.),1.0
+math,schaums-outlines,schaums-geometry--6th-edition,master,103,Schaum’s Outline of Geometry (4th/5th/6th ed.),1.0
+math,schaums-outlines,schaums-linear-algebra--5th-edition,master,85,Schaum’s Outline of Linear Algebra (5th/6th ed.),1.0
+math,schaums-outlines,schaums-linear-algebra--6th-edition,master,85,Schaum’s Outline of Linear Algebra (5th/6th ed.),1.0
+math,connected-math,connected-math-grade-6--cmp3,master,18,Connected Mathematics Grade 6 (CMP3),1.0
+math,essential-math,essential-math-kindergarten-a,new,148,Singapore Math Essential Math Kindergarten A (Textbook),1.0
+math,khan-academy-math,khan-academy-math,master,42,Khan Academy 3rd Grade Math (CCSS),1.0
+math,khan-academy-math,khan-academy-math,master,74,Khan Academy 4th Grade Math (CCSS),1.0
+math,khan-academy-math,khan-academy-math,master,75,Khan Academy 5th Grade Math (CCSS or TEKS),1.0
+la,open-court-reading,open-court-reading-1,master,26,Open Court Reading Grade 1,1.0
+la,open-court-reading,open-court-reading-2,master,84,Open Court Reading Grade 2,1.0
+la,all-about-spelling,all-about-spelling-1-color,master,24,All About Spelling Level 1,1.0
+la,all-about-reading,all-about-reading-1,master,43,All About Reading Level 1,1.0
+la,all-about-reading,all-about-reading-1,master,152,All About Reading Level 1,1.0
+la,all-about-reading,all-about-reading-1,master,192,All About Reading Level 1,1.0
+la,all-about-reading,all-about-reading-1,master,228,All About Reading Level 1,1.0
+la,all-about-reading,all-about-reading-2,master,46,All About Reading Level 2,1.0
+la,all-about-reading,all-about-reading-2,master,160,All About Reading Level 2,1.0
+la,all-about-reading,all-about-reading-2,master,195,All About Reading Level 2,1.0
+la,all-about-reading,all-about-reading-3,master,63,All About Reading Level 3,1.0
+la,all-about-reading,all-about-reading-3,master,140,All About Reading Level 3,1.0
+la,all-about-reading,all-about-reading-3,master,198,All About Reading Level 3,1.0
+la,all-about-reading,all-about-reading-4,master,78,All About Reading Level 4,1.0
+la,all-about-reading,all-about-reading-4,master,127,All About Reading Level 4,1.0
+la,all-about-reading,all-about-reading-4,master,184,All About Reading Level 4,1.0
+la,all-about-reading,all-about-reading-4,master,201,All About Reading Level 4,1.0
+lang,college-yiddish,college-yiddish,master,4,College Yiddish (Uriel Weinreich),1.0
+pe,fitness-for-life,fitness-for-life-high-school--6th-edition,master,2,Fitness for Life High School 6th Edition (Corbin/Le Masurier/McConnell),1.0

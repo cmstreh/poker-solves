@@ -1,0 +1,14 @@
+subject,program_slug,record_slug,decision,findings_row_ref,reason
+lang,college-yiddish,college-yiddish,already_covered,master:4,Question asks lesson count; master row 4 gives 30 lessons with TOC.
+math,connected-math,connected-math-grade-6--cmp3,already_covered,master:18,Record has no structure; master row 18 gives the 7 Grade 6 CMP3 units with investigations (TOC).
+pe,fitness-for-life,fitness-for-life-high-school--6th-edition,partial,master:2,Chapters/lessons answered (21 ch x 2 = 42 lessons); teacher's guide lesson-plan count not answered.
+math,singapore-math,singapore-math-mif-2--2020-edition,todo,new:11,Title match but question is sittings per unit (TE pacing days); row has TOC/pages only.
+math,schaums-outlines,schaums-advanced-calculus--3rd-edition,todo,master:10,Title match; question is sittings per chapter; row gives 16 chapters only.
+math,schaums-outlines,schaums-calculus--6th-edition,todo,master:5,Title match but row count is vague (~50+ chapters); needs exact chapter count.
+math,essential-math,essential-math-kindergarten-a,todo,new:148,Title match; question is pages per unit; row lacks per-unit page numbers.
+la,open-court-reading,open-court-reading-1,todo,master:26,Title match; question is days per lesson/Getting Started days; row is vague.
+la,open-court-reading,open-court-reading-2,todo,master:84,Title match; question is lessons per unit and days; row is vague.
+la,all-about-reading,all-about-reading-1,todo,master:43,Title match; question is sittings per lesson (not answered by lesson count).
+la,all-about-reading,all-about-reading-2,todo,master:46,Title match; question is sittings per lesson.
+la,all-about-reading,all-about-reading-3,todo,master:63,Title match; question is sittings per lesson.
+la,all-about-reading,all-about-reading-4,todo,master:78,Title match; question is sittings per lesson.

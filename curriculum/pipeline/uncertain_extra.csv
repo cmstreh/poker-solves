@@ -1,0 +1,8 @@
+subject,program_slug,record_slug,findings_ref,reason_demoted
+math,schaums-outlines,schaums-calculus--7th-edition,master:80,findings row covers "various editions"
+math,schaums-outlines,schaums-geometry--5th-edition,master:103,findings row covers 4th/5th/6th together
+math,schaums-outlines,schaums-geometry--6th-edition,master:103,findings row covers 4th/5th/6th together
+math,schaums-outlines,schaums-linear-algebra--5th-edition,master:85,findings row covers 5th/6th together
+math,schaums-outlines,schaums-linear-algebra--6th-edition,master:85,findings row covers 5th/6th together
+math,khan-academy-math,khan-academy-math,master:42;master:74;master:75,record is whole program; rows are single grades
+la,all-about-spelling,all-about-spelling-1-color,master:24,record is the color edition; row edition unstated

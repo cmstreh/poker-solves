@@ -1,0 +1,57 @@
+# Curriculum TOC pipeline — how one batch is done (resumable)
+
+Working dir: `/workspace/curriculum-toc/` on the bot's box. Mirror on GitHub: `cmstreh/poker-solves`, folder `curriculum/`.
+
+## Files
+| File | Role | Edit? |
+|---|---|---|
+| `UNRESOLVED_RECORDS.md` | The source list (10,981 records, 2,526 program headings). | Never |
+| `master_unresolved_toc_findings.csv` | The user's master findings (header + 239 rows; 33 rows have 12 or 14–20 columns). | Never |
+| `new_toc_rows.csv` | The 165 rows researched before the list arrived. | Never |
+| `findings_all.csv` | **All findings going forward.** Seeded with the 165 rows of `new_toc_rows.csv`; batches only append. 13 columns. | Append only, via `apply_batch.py` |
+| `tracker.csv` | One row per record: `subject, program_slug, record_slug, status_in_list, question, source_hint, our_status, findings_row_ref, date, notes`. Source of truth for progress. | Only via `apply_batch.py` |
+| `queue.csv` | Programs still holding `todo` records, in research order. Rebuilt after every batch. | Regenerate |
+| `batches/bNNN/` | One folder per batch: `make_batch.py` (builds `batch.json`), `batch.json` (rows and record updates), `src/` (saved pages and lists used as evidence). | Write once |
+| `backups/bNNN-<time>/` | Copies of `findings_all.csv` and `tracker.csv` taken right before each batch was applied. | Automatic |
+| `pipeline/*.py` | `parse_records.py` → `records.json`; `match_coverage.py` → coverage lists; `build_tracker.py` (run once); `build_queue.py`; `apply_batch.py`. | Code |
+
+`our_status` values: `todo`, `resolved` (every part of the record's question is answered from a public source), `partial` (some parts answered, the rest marked as having no public source), `no_public_source` (nothing found; notes say what was tried), `already_covered` (an existing master or new row already answers the question).
+
+Records are keyed by **(subject, program_slug, record_slug)**. 23 program slugs appear under more than one subject heading, which accounts for 35 extra headings (2,526 headings, 2,491 distinct slugs). Examples are `build-your-library` and `sonlight`. 3 record slugs appear twice (`evan-moor-read-understand-science-1-2`, `-2-3` and `-4-6`), once under `la` and once under `science`, so a slug alone is not unique.
+
+## Doing one batch
+1. **Pick the programs.** `python3 pipeline/build_queue.py`, then take programs from the top of `queue.csv` in rank order. Stop once the batch reaches **8 or more research units** or **80 or more records** (minimum 1 program). A *research unit* is one distinct book: a record slug with the instrument or part words removed. Instrument parts of a unison band or strings method (Essential Elements, Measures of Success, Accent on Achievement, Tradition of Excellence and so on) share one answer. **Check that before you copy an answer across parts.** Some series have different content for each instrument, such as Rubank, which the queue undercounts. Treat those as one unit per instrument.
+2. **Read the questions.** For each record, read its `question` and `source_hint` in `tracker.csv`. Read the full line in `UNRESOLVED_RECORDS.md` too: 532 records say "(+N more questions)", and 256 cut the text off with "…". Write down the exact things asked, such as exercise count, pace, chapters, sittings per unit or pages per unit.
+3. **Research with public sources only.** Order of preference:
+   - the publisher's product page, sample PDF, scope and sequence or pacing guide;
+   - the publisher's own audio or video track lists (FJH's MP3 player pages, for example);
+   - the MakeMusic / SmartMusic catalog (`search.makemusic.com/p/<slug>/interactive`), which lists every exercise of most band and strings methods;
+   - retailer pages with tables of contents (Hal Leonard, Sheet Music Plus, Christianbook, Rainbow Resource, Stanton's, Forsyths);
+   - Internet Archive catalog records and full-text search;
+   - library catalog contents notes (WorldCat / LOC);
+   - Cathy Duffy reviews and district pacing guides.
+
+   Use WebSearch/WebFetch first. If a fetch fails, try `curl -A "Mozilla/5.0"`. Save every page you rely on under `batches/bNNN/src/`. If a site returns 403 or 429 or shows a bot check, don't keep retrying it. Record it in Notes as tried.
+4. **Write `batches/bNNN/make_batch.py`.** It must produce `batch.json` with:
+   - `rows`: one 13-column findings row per research unit, with a unique `Title`. Put every source URL in `Notes`. Mark anything you computed as **derived** (for example, "derived: sum of Opus maxima"). Record conflicts between sources, with both values. Never invent a number: write "Not stated by publisher" or "Not confirmed" instead.
+   - `records`: one entry per tracker record, with `our_status`, the `row_title` it points to, and short notes. Use `no_public_source` with "Tried: …" when nothing was found. In that case `row_title` may be empty.
+5. **Apply it.** `python3 pipeline/apply_batch.py batches/bNNN/batch.json`. The script:
+   - backs up both files;
+   - appends the rows (minimal quoting, cells collapsed to one line);
+   - updates the tracker (it refuses records that aren't `todo` or `partial`, or that are unknown);
+   - validates the result: header unchanged, every row exactly 13 columns, no duplicate titles (case-insensitive), no line breaks inside cells, physical lines equal CSV rows, the earlier part of `findings_all.csv` unchanged byte for byte (sha256), and the tracker row count unchanged.
+
+   If any check fails, it **rolls back** both files from the backup.
+6. **Rebuild the queue.** `python3 pipeline/build_queue.py`.
+7. **Commit to GitHub.** Commit `tracker.csv`, `queue.csv`, `findings_all.csv` and `BATCH_PROCESS.md` (plus `pipeline/` if it changed) to `curriculum/` on `main`, using the box's `gh` login. For each file, `gh api repos/cmstreh/poker-solves/contents/curriculum/<file>` gets the `sha` if the file exists. Then `gh api -X PUT ... -f message=... -f content=<base64> -f branch=main [-f sha=...]`. Use a commit message like `curriculum: batch bNNN — <programs> (<n> records: x resolved, y partial, z no_public_source)`. Never touch paths outside `curriculum/`.
+
+## Resuming from a fresh session
+`tracker.csv` and `queue.csv` hold all the state. Look at the highest `batches/bNNN` folder, then run `build_queue.py` and start the next batch at step 1. If the box was replaced, download `curriculum/tracker.csv`, `findings_all.csv` and `BATCH_PROCESS.md` from GitHub, put `UNRESOLVED_RECORDS.md` back, and rerun `pipeline/parse_records.py`. **Do not** rerun `build_tracker.py --force`, because that would erase progress.
+
+## Second pass (later)
+`partial` records stay out of the queue. Once the `todo` queue is empty, go back to the `partial` and `no_public_source` records, such as paces that only appear in teacher's manuals, using any new sources. Also check `pipeline/coverage_uncertain.csv` and `uncertain_extra.csv` by hand: 79 records might match existing master or new rows but were **not** marked automatically.
+
+## Batch log
+| Batch | Date (MST) | Programs | Records | Result | Rows added | Effort |
+|---|---|---|---|---|---|---|
+| b001 | 2026-12-09 | essential-elements-for-band (49), measures-of-success (42) | 91 | 91 partial: exercise counts and full exercise lists found for 7 books; publisher pace not public | 7 | about 4 min of research and about 12 tool calls, after about 20 tool calls of pipeline setup |
