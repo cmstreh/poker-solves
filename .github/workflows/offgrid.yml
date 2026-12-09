@@ -13,7 +13,7 @@ env:
 jobs:
   solve:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - name: Get GTOpen (pinned)
@@ -39,7 +39,7 @@ jobs:
         run: |
           (cd gtopen && SOLVER_THREADS=$(nproc) GTOPEN_HOST=127.0.0.1 PORT=3737 nohup ./target/release/gto-server > ../server.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3737/api/status > /dev/null && break; sleep 1; done
-          python3 scripts/offgrid.py "$JOB" --out out
+          python3 -u scripts/offgrid.py "$JOB" --out out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
