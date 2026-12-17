@@ -1,7 +1,7 @@
 rank,subject,program_slug,todo_records,research_units,clear_hint_share,backup_share,priority
-1,science,cgp-science,69,69,1.0,0.0,1.5
-2,history,gibbs-smith-education,52,52,1.0,0.0,1.5
-3,history,ap-history-prep,38,38,1.0,0.0,1.5
+1,history,gibbs-smith-education,52,52,1.0,0.0,1.5
+2,history,ap-history-prep,38,38,1.0,0.0,1.5
+3,science,cgp-science,38,38,1.0,0.0,1.5
 4,lang,bolchazy-latin,34,34,1.0,0.06,1.5
 5,history,au,30,30,1.0,0.3,1.5
 6,history,ca,29,29,1.0,0.07,1.5
