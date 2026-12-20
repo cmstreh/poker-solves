@@ -25,6 +25,14 @@ for (s, p), v in by.items():
     rows.append(dict(subject=s, program_slug=p, todo_records=len(v), research_units=nq, clear_hint_share=round(hint, 2),
                      backup_share=round(bm, 2), priority=round(pr, 3)))
 rows.sort(key=lambda r: (-r['priority'], -r['todo_records'], r['program_slug']))
+# User request 2026-12-20: international programs (UK GCSE/KS3/A-Level, Cambridge International/IGCSE, IB,
+# Australian, Canadian, Singapore, Chinese PEP, UK/Canadian music exam boards) go to the bottom of the queue.
+# The list is pipeline/international_programs.csv; within each group the priority order is kept.
+import os
+INTL = set()
+if os.path.exists('international_programs.csv'):
+    INTL = {(x['subject'], x['program_slug']) for x in csv.DictReader(open('international_programs.csv', encoding='utf-8'))}
+rows = [r for r in rows if (r['subject'], r['program_slug']) not in INTL] + [r for r in rows if (r['subject'], r['program_slug']) in INTL]
 for i, r in enumerate(rows, 1): r['rank'] = i
 with open('../queue.csv', 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=['rank', 'subject', 'program_slug', 'todo_records', 'research_units', 'clear_hint_share', 'backup_share', 'priority'])
