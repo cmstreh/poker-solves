@@ -33,7 +33,8 @@ Records are keyed by **(subject, program_slug, record_slug)**. 23 program slugs 
    - library catalog contents notes (WorldCat / LOC);
    - Cathy Duffy reviews and district pacing guides.
 
-   Use WebSearch/WebFetch first. If a fetch fails, try `curl -A "Mozilla/5.0"`. Save every page you rely on under `batches/bNNN/src/`. If a site returns 403 or 429 or shows a bot check, don't keep retrying it. Record it in Notes as tried.
+   Before directly downloading any page, image or file, check that host's robots.txt. Do not download or use files from paths that robots.txt disallows, and do not bypass that rule with a direct curl request, another script, an archived copy or a changed user agent. If robots.txt cannot be retrieved because of a timeout, 403, 429 or server error, skip that host. In particular, `g.christianbook.com` disallows general crawling of its preview images. Use publisher pages, library catalogs or other permitted sources instead.
+   Use WebSearch/WebFetch first. If a fetch fails for a reason other than an access restriction, try `curl -A "Mozilla/5.0"` only after checking robots.txt. Save every page you rely on under `batches/bNNN/src/`. If a site returns 403 or 429 or shows a bot check, don't keep retrying it. Record it in Notes as tried.
 4. **Write `batches/bNNN/make_batch.py`.** It must produce `batch.json` with:
    - `rows`: one 13-column findings row per research unit, with a unique `Title`. Put every source URL in `Notes`. Mark anything you computed as **derived** (for example, "derived: sum of Opus maxima"). Record conflicts between sources, with both values. Never invent a number: write "Not stated by publisher" or "Not confirmed" instead.
    - `records`: one entry per tracker record, with `our_status`, the `row_title` it points to, and short notes. Use `no_public_source` with "Tried: …" when nothing was found. In that case `row_title` may be empty.
